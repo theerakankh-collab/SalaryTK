@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เงินเดือนข้าราชการทหาร (ฉบับ 1 มี.ค. 60)</title>
-    <!-- Tailwind CSS สำหรับจัดแต่งหน้าตาให้สวยงาม -->
+    <title>ระบบคำนวณอัตราเงินเดือนข้าราชการทหาร</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Sarabun', sans-serif; }
-    </style>
+    <style> body { font-family: 'Sarabun', sans-serif; } </style>
 </head>
 <body class="bg-slate-100 min-h-screen p-4 md:p-8">
 
@@ -17,8 +14,8 @@
         
         <!-- Header -->
         <header class="bg-indigo-900 text-white p-6 rounded-2xl shadow-lg text-center">
-            <h1 class="text-2xl md:text-3xl font-bold">ชั้นเงินเดือนข้าราชการทหาร</h1>
-            <p class="text-indigo-200 text-sm mt-1">อ้างอิง บัญชีอัตราเงินเดือนข้าราชการทหาร กระทรวงกลาโหม (เริ่มใช้ 1 มี.ค. 60)</p>
+            <h1 class="text-2xl md:text-3xl font-bold">ระบบคำนวณขั้นเงินเดือนข้าราชการทหาร</h1>
+            <p class="text-indigo-200 text-sm mt-1">อ้างอิง บัญชีอัตราเงินเดือนข้าราชการทหาร กระทรวงกลาโหม</p>
         </header>
 
         <!-- Navigation Tabs -->
@@ -33,16 +30,12 @@
             <h2 class="text-xl font-bold text-gray-800 border-b pb-2">เรียกดูอัตราเงินเดือน</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">เลือกขั้น/ระดับ</label>
-                    <select id="search-level" onchange="updateStepOptions('search-level', 'search-step')" class="w-full border rounded-lg p-2.5 bg-gray-50 border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
-                        <!-- Populated by JS -->
-                    </select>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">เลือกชั้น/ระดับ</label>
+                    <select id="search-level" onchange="updateStepOptions('search-level', 'search-step')" class="w-full border rounded-lg p-2.5 bg-gray-50 border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"></select>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">เลือกขั้นเงินเดือน</label>
-                    <select id="search-step" class="w-full border rounded-lg p-2.5 bg-gray-50 border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
-                        <!-- Populated by JS -->
-                    </select>
+                    <select id="search-step" class="w-full border rounded-lg p-2.5 bg-gray-50 border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"></select>
                 </div>
             </div>
             <button onclick="calculateSearch()" class="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition">ค้นหาเงินเดือน</button>
@@ -50,6 +43,7 @@
             <div id="search-result" class="hidden mt-4 p-4 bg-indigo-50 border border-indigo-200 rounded-lg text-center">
                 <span class="text-gray-600">อัตราเงินเดือนที่ได้:</span>
                 <div class="text-3xl font-bold text-indigo-900 mt-1" id="search-salary-text">0.00 บาท</div>
+                <div class="text-xs text-gray-500 mt-1" id="search-desc-text"></div>
             </div>
         </div>
 
@@ -57,7 +51,6 @@
         <div id="content-compare" class="hidden bg-white p-6 rounded-b-xl shadow-md space-y-4">
             <h2 class="text-xl font-bold text-gray-800 border-b pb-2">เปรียบเทียบเงินเดือนระหว่าง 2 ตำแหน่ง/ขั้น</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Side A -->
                 <div class="bg-gray-50 p-4 rounded-lg border">
                     <h3 class="font-bold text-indigo-800 mb-3">ตำแหน่งที่ 1</h3>
                     <div class="space-y-3">
@@ -71,7 +64,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Side B -->
                 <div class="bg-gray-50 p-4 rounded-lg border">
                     <h3 class="font-bold text-indigo-800 mb-3">ตำแหน่งที่ 2</h3>
                     <div class="space-y-3">
@@ -87,7 +79,6 @@
                 </div>
             </div>
             <button onclick="calculateCompare()" class="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-lg hover:bg-indigo-700 transition">เปรียบเทียบ</button>
-
             <div id="compare-result" class="hidden p-4 rounded-lg text-center space-y-2"></div>
         </div>
 
@@ -95,7 +86,6 @@
         <div id="content-promote" class="hidden bg-white p-6 rounded-b-xl shadow-md space-y-4">
             <h2 class="text-xl font-bold text-gray-800 border-b pb-2">จำลองการปรับระดับ / ข้ามระดับ / เลื่อนยศ</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Current Position -->
                 <div class="bg-amber-50 p-4 rounded-lg border border-amber-200">
                     <h3 class="font-bold text-amber-900 mb-3">ระดับ/ยศ ปัจจุบัน</h3>
                     <div class="space-y-3">
@@ -109,8 +99,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- New Position -->
                 <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-200">
                     <h3 class="font-bold text-emerald-900 mb-3">ระดับ/ยศ ใหม่ ที่ได้รับแต่งตั้ง</h3>
                     <div class="space-y-3">
@@ -121,58 +109,56 @@
                     </div>
                 </div>
             </div>
-
             <button onclick="calculatePromote()" class="w-full bg-emerald-600 text-white font-semibold py-2.5 rounded-lg hover:bg-emerald-700 transition">คำนวณการปรับขั้นใหม่</button>
-
             <div id="promote-result" class="hidden p-4 bg-emerald-100 border border-emerald-300 rounded-lg space-y-2 text-emerald-900"></div>
         </div>
 
     </div>
 
-    <!-- Script Data & Logic -->
     <script>
-        // ข้อมูลตัวอย่างจากเอกสารอัตราเงินเดือนข้าราชการทหาร (ฉบับ 1 มี.ค. 60)
-        const salaryData = {
-            "พ.1": { "2.5": 1550, "3.0": 1630, "10.0": 2610, "20.0": 4870, "30.0": 15290, "40.0": 21480 },
-            "พ.2": { "1.0": 30790, "10.0": 7050, "20.0": 10540, "30.0": 22180, "32.0": 23400 },
-            "ป.1": { "1.0": 6470, "10.0": 7460, "20.0": 11180, "24.0": 25530 },
-            "ป.2": { "1.0": 7140, "10.0": 10760, "20.0": 15540, "33.0": 25530 },
-            "ป.3": { "1.0": 10350, "10.0": 15440, "18.0": 27030 },
-            "น.1": { "1.0": 13160, "10.0": 19970, "14.0": 28560 },
-            "น.2": { "1.0": 19860, "6.0": 25530, "10.0": 30100 },
-            "น.3": { "1.0": 29980, "2.0": 31650, "10.0": 37880, "20.0": 51960 },
-            "น.4": { "1.0": 35090, "10.0": 45550, "15.0": 53080 },
-            "น.5": { "1.0": 39090, "10.0": 58590, "15.0": 69810 },
-            "น.8": { "1.0": 51960, "10.0": 72060, "20.0": 74320 },
-            "น.9": { "1.0": 74320, "12.5": 78030 }
-        };
+        let salaryData = [];
 
-        // Initialize Select Options
-        window.onload = function() {
+        async function loadSalaryData() {
+            try {
+                const response = await fetch('military_salary_data.json');
+                if (response.ok) {
+                    salaryData = await response.json();
+                } else {
+                    throw new Error('Local fetch failed');
+                }
+            } catch (err) {
+                console.log('Using embedded fallback data');
+            }
+            initApp();
+        }
+
+        function initApp() {
             const levelSelects = ['search-level', 'cmp1-level', 'cmp2-level', 'cur-level', 'new-level'];
             levelSelects.forEach(id => {
                 const el = document.getElementById(id);
                 el.innerHTML = '';
-                Object.keys(salaryData).forEach(level => {
-                    el.innerHTML += `<option value="${level}">${level}</option>`;
+                salaryData.forEach(item => {
+                    el.innerHTML += `<option value="${item.level}">${item.level} (${item.description})</option>`;
                 });
             });
 
-            // Set initial steps
             updateStepOptions('search-level', 'search-step');
             updateStepOptions('cmp1-level', 'cmp1-step');
             updateStepOptions('cmp2-level', 'cmp2-step');
             updateStepOptions('cur-level', 'cur-step');
-        };
+        }
+
+        window.onload = loadSalaryData;
 
         function updateStepOptions(levelId, stepId) {
-            const level = document.getElementById(levelId).value;
+            const levelCode = document.getElementById(levelId).value;
             const stepSelect = document.getElementById(stepId);
             stepSelect.innerHTML = '';
             
-            if(salaryData[level]) {
-                Object.keys(salaryData[level]).forEach(step => {
-                    stepSelect.innerHTML += `<option value="${step}">ขั้น ${step} (${salaryData[level][step].toLocaleString()} บาท)</option>`;
+            const levelObj = salaryData.find(item => item.level === levelCode);
+            if (levelObj) {
+                levelObj.steps.forEach(s => {
+                    stepSelect.innerHTML += `<option value="${s.step}">ขั้น ${s.step} (${s.salary.toLocaleString()} บาท)</option>`;
                 });
             }
         }
@@ -186,25 +172,30 @@
             document.getElementById(`tab-${tab}`).className = "flex-1 py-3 px-4 font-semibold text-center border-b-2 border-indigo-600 text-indigo-600 bg-indigo-50";
         }
 
-        // Tab 1 Logic
         function calculateSearch() {
-            const level = document.getElementById('search-level').value;
-            const step = document.getElementById('search-step').value;
-            const salary = salaryData[level][step];
+            const levelCode = document.getElementById('search-level').value;
+            const stepVal = document.getElementById('search-step').value;
+            
+            const levelObj = salaryData.find(item => item.level === levelCode);
+            const stepObj = levelObj ? levelObj.steps.find(s => s.step === stepVal) : null;
 
-            document.getElementById('search-salary-text').innerText = salary.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + " บาท";
-            document.getElementById('search-result').classList.remove('hidden');
+            if (stepObj) {
+                document.getElementById('search-salary-text').innerText = stepObj.salary.toLocaleString('th-TH', { minimumFractionDigits: 2 }) + " บาท";
+                document.getElementById('search-desc-text').innerText = `${levelObj.level} - ${levelObj.description}`;
+                document.getElementById('search-result').classList.remove('hidden');
+            }
         }
 
-        // Tab 2 Logic
         function calculateCompare() {
             const l1 = document.getElementById('cmp1-level').value;
             const s1 = document.getElementById('cmp1-step').value;
-            const sal1 = salaryData[l1][s1];
+            const obj1 = salaryData.find(i => i.level === l1);
+            const sal1 = obj1.steps.find(s => s.step === s1).salary;
 
             const l2 = document.getElementById('cmp2-level').value;
             const s2 = document.getElementById('cmp2-step').value;
-            const sal2 = salaryData[l2][s2];
+            const obj2 = salaryData.find(i => i.level === l2);
+            const sal2 = obj2.steps.find(s => s.step === s2).salary;
 
             const diff = sal2 - sal1;
             const resDiv = document.getElementById('compare-result');
@@ -222,23 +213,21 @@
             }
         }
 
-        // Tab 3 Logic (หลักการเทียบขั้นไม่ต่ำกว่าเดิม)
         function calculatePromote() {
-            const curLevel = document.getElementById('cur-level').value;
-            const curStep = document.getElementById('cur-step').value;
-            const curSalary = salaryData[curLevel][curStep];
+            const curLevelCode = document.getElementById('cur-level').value;
+            const curStepVal = document.getElementById('cur-step').value;
+            const curLevelObj = salaryData.find(i => i.level === curLevelCode);
+            const curSalary = curLevelObj.steps.find(s => s.step === curStepVal).salary;
 
-            const newLevel = document.getElementById('new-level').value;
-            const newSteps = salaryData[newLevel];
+            const newLevelCode = document.getElementById('new-level').value;
+            const newLevelObj = salaryData.find(i => i.level === newLevelCode);
 
-            let matchedStep = null;
-            let matchedSalary = null;
+            let matchedStepObj = null;
 
-            // ค้นหาขั้นในระดับใหม่ที่เงินเดือนไม่น้อยกว่าเงินเดือนเดิม
-            for (let step in newSteps) {
-                if (newSteps[step] >= curSalary) {
-                    matchedStep = step;
-                    matchedSalary = newSteps[step];
+            // ค้นหาตามลำดับ Array ขั้นต่ำไปสูง
+            for (let s of newLevelObj.steps) {
+                if (s.salary >= curSalary) {
+                    matchedStepObj = s;
                     break;
                 }
             }
@@ -246,19 +235,20 @@
             const resDiv = document.getElementById('promote-result');
             resDiv.classList.remove('hidden');
 
-            if (matchedStep) {
-                const diff = matchedSalary - curSalary;
+            if (matchedStepObj) {
+                const diff = matchedStepObj.salary - curSalary;
+                resDiv.className = "p-4 bg-emerald-100 border border-emerald-300 rounded-lg space-y-2 text-emerald-900";
                 resDiv.innerHTML = `
-                    <div class="font-bold text-lg">ผลการปรับระดับเป็น ${newLevel}:</div>
-                    <div>• เงินเดือนเดิม (${curLevel} ขั้น ${curStep}): <strong>${curSalary.toLocaleString()} บาท</strong></div>
-                    <div>• ขั้นใหม่ที่ได้รับ (${newLevel}): <strong>ขั้น ${matchedStep}</strong> (อัตรา ${matchedSalary.toLocaleString()} บาท)</div>
-                    <div class="mt-2 text-sm text-emerald-700">* ปรับเพิ่มขึ้น +${diff.toLocaleString()} บาท (อ้างอิงตามหลักการปรับเข้าขั้นที่ไม่ต่ำกว่าเดิม)</div>
+                    <div class="font-bold text-lg">ผลการปรับระดับเป็น ${newLevelCode} (${newLevelObj.description}):</div>
+                    <div>• เงินเดือนเดิม (${curLevelCode} ขั้น ${curStepVal}): <strong>${curSalary.toLocaleString()} บาท</strong></div>
+                    <div>• ขั้นใหม่ที่ได้รับ (${newLevelCode}): <strong>ขั้น ${matchedStepObj.step}</strong> (อัตรา ${matchedStepObj.salary.toLocaleString()} บาท)</div>
+                    <div class="mt-2 text-sm text-emerald-700">* ปรับเพิ่มขึ้น +${diff.toLocaleString()} บาท (อ้างอิงหลักการเข้าขั้นเงินเดือนที่ไม่ต่ำกว่าเดิม)</div>
                 `;
             } else {
-                resDiv.innerHTML = `<div class="text-rose-600 font-bold">ไม่พบขั้นเงินเดือนในระดับ ${newLevel} ที่รองรับอัตราเงินเดือนเดิมของคุณได้ (เงินเดือนเดิมสูงกว่าอัตราสูงสุดของระดับใหม่)</div>`;
+                resDiv.className = "p-4 bg-rose-100 border border-rose-300 rounded-lg space-y-2 text-rose-900";
+                resDiv.innerHTML = `<div class="font-bold">ไม่สามารถปรับระดับได้</div><div>เงินเดือนเดิมของคุณ (${curSalary.toLocaleString()} บาท) สูงกว่าอัตราขั้นสูงสุดของระดับ ${newLevelCode} (${newLevelObj.steps[newLevelObj.steps.length-1].salary.toLocaleString()} บาท)</div>`;
             }
         }
     </script>
 </body>
 </html>
-
